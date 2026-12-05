@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' __IMPORTMAP_HASH__; style-src 'self'; img-src data:; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>TapeReceipt — Signed receipts for AI-agent work</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='22' width='72' height='56' rx='6' fill='none' stroke='%231b2f5e' stroke-width='6'/%3E%3Cpath d='M28 42h44M28 54h30' stroke='%23d97706' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">
+{ "imports": {
+  "@noble/hashes/": "/vendor/noble-hashes/",
+  "@noble/curves/": "/vendor/noble-curves/",
+  "@noble/ciphers/": "/vendor/noble-ciphers/" } }
+</script>
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header>
+  <h1>TapeReceipt</h1>
+  <p class="tagline">Every AI-agent promise, in writing, verifiable by a stranger.</p>
+  <p class="note">No backend. No wallet. No circuit. No API key. Your identity is generated in this browser and stored in localStorage — clear browser data and it is gone. Messages travel over TapeRelay (TapeOut ecosystem, X Layer) end-to-end encrypted; the relay only forwards ciphertext. Receipts are signed with your identity key and verified client-side — a tampered receipt fails verification, visibly.</p>
+</header>
+
+<section>
+  <h2>Your identity</h2>
+  <p>Node: <code id="node"></code></p>
+  <p>My address (send it to the other party): <code id="me">Generating…</code> <button id="copy" type="button" disabled>Copy</button></p>
+  <ul id="pending"></ul>
+</section>
+
+<section>
+  <h2>Compose a receipt (quote)</h2>
+  <form id="compose">
+    <label>Recipient address <input id="to" placeholder="key:0x…@relay1.taperelay.com:4246" autocomplete="off" required></label>
+    <label>Task <input id="task" maxlength="280" placeholder="Design a logo for TapeReceipt" autocomplete="off" required></label>
+    <label>Amount <input id="amount" inputmode="decimal" placeholder="25" autocomplete="off"></label>
+    <label>Currency <input id="currency" placeholder="USDC" autocomplete="off"></label>
+    <label>Deadline <input id="deadline" type="datetime-local"></label>
+    <label>Terms <input id="terms" maxlength="280" placeholder="Two revisions included" autocomplete="off"></label>
+    <label>Agent ID (ERC-8004, optional) <input id="agentid" placeholder="10226" autocomplete="off"></label>
+    <button>Sign &amp; send receipt</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <p id="push" class="warn" role="status" hidden>Live push is temporarily unreachable — messages will arrive a few seconds late.</p>
+</section>
+
+<section>
+  <h2>Inbox — receipts</h2>
+  <div id="inbox"><p class="muted">Loading…</p></div>
+</section>
+
+<section>
+  <h2>Verify a receipt (public — no login)</h2>
+  <p>Paste any TapeReceipt JSON. Verification runs entirely in your browser: the signature is checked against the sender's identity — no server, no chain read, no trust in either party.</p>
+  <form id="verify-form">
+    <label>Paste receipt JSON <textarea id="verify-input" rows="10" placeholder='{"v":1,"kind":"receipt",…}'></textarea></label>
+    <button>Verify</button>
+    <button type="button" id="verify-demo">Try a tampered receipt</button>
+  </form>
+  <div id="verify-result"></div>
+</section>
+
+<section>
+  <h2>Onchain — X Layer (live)</h2>
+  <p>Read live from X Layer public RPCs, in your browser. If no RPC answers, the panel says so and shows the addresses instead — no numbers are faked.</p>
+  <div id="onchain"><p class="muted">Reading X Layer…</p></div>
+  <button id="refresh-onchain" type="button">Refresh onchain panel</button>
+</section>
+
+<footer>
+  <p class="muted">TapeReceipt — entry for the X Layer TapeOut Accelerate (OKX). Transport: TapeRelay (TapeOut ecosystem). Onchain data: X Layer (chain 196). Receipts are signed with TapeRelay self-identities; the TapeRelay client library is MIT, vendored under /TapeRelay. Source: this page + <code>receipt.mjs</code> + <code>onchain.mjs</code>.</p>
+</footer>
+</body>
+</html>
