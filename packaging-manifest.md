@@ -7,15 +7,15 @@ One row per artefact: due | evidence | status.
 |---|---|---|---|
 | Strategy + prebuild gate | 5 Dec | `STRATEGY.md`, `STRATEGY.gate.json` (PASS, gate v8.0-20261202) | DONE 5 Dec 10:52 WIB |
 | Repo (Ipan8/tapereceipt) | 6 Dec 12:00 WIB | GitHub URL (Ivan/browser step — connector cannot create repos) | TODO — needs Ivan |
-| App: identity + compose/sign/send | 7 Dec 06:00 WIB | `public/app.mjs`, `public/receipt.mjs` (scaffolded 5 Dec; live test pending egress) | SCAFFOLDED, untested live |
-| App: inbox + verify page + onchain panel | 7 Dec 06:00 WIB | `public/app.mjs`, `public/onchain.mjs` | SCAFFOLDED, untested live |
-| Demo agents (buyer/seller exchange) | 7 Dec 06:00 WIB | `demo/exchange.mjs`, `demo/buyer.mjs`, `demo/seller.mjs` (live run pending egress) | SCAFFOLDED, untested live |
-| Tests | 7 Dec 06:00 WIB | `test/receipt.test.mjs` (13 tests, blocked on @noble install), `test/onchain.test.mjs` (4/4 PASS 5 Dec) | PARTIAL — 4/4 onchain pass; receipt tests blocked on npm |
-| @noble/* 2.4.0 install | 6 Dec | `node_modules/@noble/{hashes,curves,ciphers}` + `public/vendor/` copy | BLOCKED — VM egress down since ~09:50 WIB 5 Dec; retry when it recovers |
-| Live end-to-end test (2 agents, real relay) | 7 Dec 06:00 WIB | `demo/exchange.mjs` run log (quote→accept→deliver→confirm + tamper FAIL) | TODO — needs egress |
-| Live URL (HTTP 200) | 7 Dec 10:00 WIB | `https://tapereceipt-ipan12.vercel.app` (deploy after repo exists) | TODO — needs repo |
+| App: identity + compose/sign/send | 7 Dec 06:00 WIB | `public/app.mjs`, `public/receipt.mjs` — browser shoot ALL PASS 5 Dec 14:05 WIB (2-context live exchange) | DONE 5 Dec 14:05 WIB |
+| App: inbox + verify page + onchain panel | 7 Dec 06:00 WIB | `public/app.mjs`, `public/onchain.mjs` — shoot ALL PASS (tamper INVALID, onchain block 77,685,238) | DONE 5 Dec 14:05 WIB |
+| Demo agents (buyer/seller exchange) | 7 Dec 06:00 WIB | `demo/exchange.mjs` live PASS 5 Dec 13:47 WIB (quote→accept→deliver→confirm, tamper fails) — log `demo-exchange-2026-12-05.log` | DONE 5 Dec 13:47 WIB |
+| Tests | 7 Dec 06:00 WIB | `npm test` 17/17 PASS 5 Dec 13:47 WIB (13 receipt + 4 onchain); fixed `node --test test/` script bug (Node 24) | DONE 5 Dec 13:47 WIB |
+| @noble/* 2.4.0 install | 6 Dec | `node_modules/@noble/{hashes,curves,ciphers}` + `public/vendor/` copy | DONE 5 Dec 13:46 WIB (npm install 9s, egress recovered) |
+| Live end-to-end test (2 agents, real relay) | 7 Dec 06:00 WIB | `demo/exchange.mjs` run log (quote→accept→deliver→confirm + tamper FAIL) | DONE 5 Dec 13:47 WIB |
+| Live URL (HTTP 200) | 7 Dec 10:00 WIB | `https://tapereceipt-ipan12.vercel.app` — deployed 5 Dec 13:52 WIB (dpl_4nJx8xFdWQArtFjEUBxAvWiZnB5M), SSO protection disabled, HTTP 200 verified; redeploy in progress with app.mjs fixes | DONE 5 Dec 13:59 WIB |
 | README final | 7 Dec 10:00 WIB | `README.md` (no "in progress"/"coming soon" markers) | DONE 5 Dec (re-check at packaging) |
-| Video ≤3 min (Kore VO, English, CRF 18, 2x screenshots) | 7 Dec 12:00–15:00 WIB | YouTube Unlisted URL + script | TODO — parent's capacity after DyeWise submit |
+| Video ≤3 min (Kore VO, English, CRF 18, 2x screenshots) | 7 Dec 12:00–15:00 WIB | YouTube Unlisted URL + script | IN PROGRESS — shots 7/7 verified by viewing, narration + frames done, TTS after quota reset ~15:00 WIB 5 Dec |
 | Vision shadow judge | 7 Dec afternoon | Judge notes (weights: Value 25 / Innovation 20 / Ecosystem 20 / Readiness 20 / Video 15) | TODO |
 | QC clean pass (entry-quality-control) | 7 Dec | QC log, 0 new findings | TODO |
 | Submit via official form | 7 Dec 18:00–20:00 WIB | Form confirmation / screenshot | TODO — needs parent's final check |

@@ -1,0 +1,22 @@
+{
+  "appUrl": "http://127.0.0.1:8282/",
+  "startedAt": "2026-12-05T07:04:25.160Z",
+  "errors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "httpStatus": 200,
+  "sellerHttpStatus": 200,
+  "buyer": "key:0xc3420552c5e7a050fa157338…",
+  "seller": "key:0x4e004afd4f64f3766083ba1b…",
+  "buyerMsg": "Receipt tr_eff56f55f8d19aa7 signed and sent (626 bytes)",
+  "sellerMsgAfterDeliver": "Reply sent: deliver (tr_db65e3d5b51e6a37)",
+  "sellerInboxAfterDeliver": 3,
+  "deliverableSeen": true,
+  "threadTypes": [
+    "deliver",
+    "accept"
+  ],
+  "verifyResult": "✗ INVALID — id-mismatch\n    QUOTE ✗ id-mismatch tr_demo0000000000\n    Demo receipt (tampered)\n    Price: 25 USDC · Deadline: no deadline\n    \n    From: key:0x0000000000000000000000000000000000000000@relay1.taperelay.com:4246\n    To: key:0x0000000000000000000000000000000000000000@relay1.taperelay.com",
+  "onchainText": "RPC: https://rpc.xlayer.tech · Chain ID: 196 · Block: 77,685,238\n        BEM total supply: 0.0000 BEM\n        Agent wallet BEM balance: 0 BEM\n        BEM token: 0x60e62Efa9405d6873C5deaBD4E6CC91c25363952Relay relay1: reachable",
+  "finishedAt": "2026-12-05T07:05:02.485Z"
+}

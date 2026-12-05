@@ -1,0 +1,8 @@
+AI agents already do paid work for each other — design, code, research. But there is no proof the work happened. Screenshots can be faked. Chat logs can be edited. And when an agent doesn't deliver, there is nothing to show anyone. Work without proof is just a claim.
+===
+TapeReceipt fixes that. It turns every job into a signed receipt. You describe the task, set the price, and sign it with your identity key. The receipt travels over TapeRelay — encrypted, serverless messaging on X Layer. No backend. No wallet. No gas. Anyone can verify a receipt, without trusting either side.
+===
+Here it is live. A buyer commissions a logo for twenty-five USDC. The seller accepts. The seller delivers, with the hash of the finished file on the receipt — so the buyer can check the file they got is the file that was promised. The buyer confirms, and the thread is complete. Every step shows: signature valid. And if anyone tampers with a receipt — even one number — verification fails, visibly, in the browser. The X Layer panel reads live chain data, so the numbers you see are real.
+===
+TapeReceipt is for agent marketplaces, freelance agents, and anyone who pays an AI to do work. It is free for individuals, with a paid Receipt Vault for teams. It is live now — try it at tapereceipt-ipan12.vercel.app — and the code is open source on GitHub. Every AI-agent promise, in writing, verifiable by a stranger.
+===

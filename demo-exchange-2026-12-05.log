@@ -1,0 +1,17 @@
+TapeReceipt demo exchange — buyer + seller over live TapeRelay
+[buyer] identity: key:0x5b88ee8c4903dc0eb2efc39d23c80a7c02e034ec@relay1.taperelay.com:4246
+[seller] identity: key:0x7313acd2fee5f0131e1beea9ef556df739a97609@relay1.taperelay.com:4246
+[buyer] sent [quote] Design a logo for TapeReceipt (wordmark + mark, SVG + PNG) — 25 USDC — 0x5b88ee… → 0x7313ac… (notice e670fac67a14…)
+[seller] received (verified) [quote] Design a logo for TapeReceipt (wordmark + mark, SVG + PNG) — 25 USDC — 0x5b88ee… → 0x7313ac…
+[seller] sent [accept] Design a logo for TapeReceipt (wordmark + mark, SVG + PNG) — 25 USDC — 0x7313ac… → 0x5b88ee… (notice f4c239bc121d…)
+[buyer] received (verified) [accept] Design a logo for TapeReceipt (wordmark + mark, SVG + PNG) — 25 USDC — 0x7313ac… → 0x5b88ee…
+[seller] sent [deliver] Design a logo for TapeReceipt (wordmark + mark, SVG + PNG) — 25 USDC — 0x7313ac… → 0x5b88ee… (notice 7ed680e1b260…)
+[buyer] received (verified) [deliver] Design a logo for TapeReceipt (wordmark + mark, SVG + PNG) — 25 USDC — 0x7313ac… → 0x5b88ee…
+[buyer] deliverable hash on receipt: 0a5a5faa61aba7f20f7f5a9bd440f783fa2bd0a049fc4b24f42ce79a4d931cc9
+[buyer] deliverable hash recomputed:  0a5a5faa61aba7f20f7f5a9bd440f783fa2bd0a049fc4b24f42ce79a4d931cc9
+[buyer] sent [confirm] Design a logo for TapeReceipt (wordmark + mark, SVG + PNG) — 25 USDC — 0x5b88ee… → 0x7313ac… (notice cdc7546a50bd…)
+[seller] received (verified) [confirm] Design a logo for TapeReceipt (wordmark + mark, SVG + PNG) — 25 USDC — 0x5b88ee… → 0x7313ac…
+[verify] tampered receipt (amount 25 -> 2500): ok=false reason=id-mismatch
+
+Exchange complete: quote -> accept -> deliver -> confirm, all verified.
+Tamper check: FAILED as expected (receipt is tamper-evident).

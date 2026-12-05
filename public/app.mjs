@@ -14,7 +14,7 @@ import {
 } from '/TapeRelay/client/src/taperelay.mjs';
 import {
   buildReceipt, signReceipt, verifyReceipt, safeParse, isLegalReply,
-  summarize, receiptBytes, RECEIPT_MAX_BYTES, NEXT_TYPE,
+  summarize, receiptBytes, RECEIPT_MAX_BYTES, NEXT_TYPE, TERMINAL_TYPES,
 } from './receipt.mjs';
 import { readOnchainPanel, readRelayStatus, formatToken, BEM_TOKEN, AGENT_WALLET } from './onchain.mjs';
 
@@ -95,15 +95,23 @@ async function main() {
   // --- Inbox rendering -------------------------------------------------
   const renderInbox = () => {
     const list = [...receipts.values()].sort((a, b) => b.createdAt - a.createdAt);
+    // Threads that already ended (confirm/dispute) take no more replies —
+    // otherwise a confirmed thread would still offer "Reply: deliver".
+    const terminalThreads = new Set(list.filter((r) => TERMINAL_TYPES.includes(r.type)).map((r) => r.thread));
     $('inbox').innerHTML = list.length
       ? list.map((r) => receiptCard(r)).join('')
       : '<p class="muted">No receipts yet. Compose one below, or wait for someone to send you one.</p>';
     // Wire reply buttons per card.
     for (const el of document.querySelectorAll('#inbox .card-actions')) {
       const r = receipts.get(el.dataset.id);
-      if (!r) continue;
+      if (!r || terminalThreads.has(r.thread)) continue;
       const next = NEXT_TYPE[r.type];
-      const canReply = r.to === me.account && next && !['confirm', 'dispute'].includes(r.type);
+      // The party who acts next: accept/confirm come from the recipient,
+      // deliver comes from the seller (the accept's sender). The old rule
+      // (r.to === me for every type) left the seller with no way to deliver
+      // after accepting — the thread dead-ended in the UI.
+      const iActNext = next === 'deliver' ? r.from === me.account : r.to === me.account;
+      const canReply = iActNext && next && !['confirm', 'dispute'].includes(r.type);
       if (canReply) {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -111,7 +119,7 @@ async function main() {
         btn.onclick = () => replyTo(r, next);
         el.append(btn);
       }
-      if (r.to === me.account && !['confirm', 'dispute'].includes(r.type)) {
+      if ((r.to === me.account || r.from === me.account) && !['confirm', 'dispute'].includes(r.type)) {
         const d = document.createElement('button');
         d.type = 'button';
         d.textContent = 'Dispute';
@@ -181,6 +189,10 @@ async function main() {
     onError: (e) => { if (e.item) { markRead([e.item.id]); return show('Received a message that failed checks — skipped', true); } pushDown(); },
   });
   setTimeout(() => pull().catch(() => {}), 5000);
+  // Poll fallback: server-sent push can stall silently behind proxies
+  // (connected but no events), which would leave the inbox stale forever.
+  // A cheap 10s poll guarantees delivery even when push is wedged.
+  setInterval(() => pull().catch(() => {}), 10000);
 
   // --- Send ------------------------------------------------------------
   async function sendReceipt(receipt) {
@@ -229,8 +241,14 @@ async function main() {
 
   async function replyTo(prev, type) {
     try {
+      // The reply goes to the OTHER party in the thread: normally the
+      // replier is the recipient (to = prev.from), but the deliver step is
+      // sent by the accept's sender, so then the recipient is prev.to.
+      // The old code always used prev.from, which sent the deliver receipt
+      // back to the seller itself — the buyer never saw it.
       const reply = buildReceipt({
-        type, thread: prev.thread, from: me.account, to: prev.from,
+        type, thread: prev.thread, from: me.account,
+        to: me.account === prev.from ? prev.to : prev.from,
         task: prev.task, deliverable: type === 'deliver' ? promptDeliverable() : prev.deliverable,
         amount: prev.amount, currency: prev.currency, deadline: prev.deadline,
         terms: prev.terms, agentId: prev.agentId,
