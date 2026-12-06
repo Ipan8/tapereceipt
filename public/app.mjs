@@ -92,6 +92,31 @@ async function main() {
   $('copy').disabled = false;
   $('copy').onclick = () => navigator.clipboard.writeText(me.account).then(() => show('Address copied'), () => show('Copy failed — select it manually', true));
 
+  // --- Identity / receipt export (pure client-side JSON downloads) -----
+  const downloadJson = (filename, obj) => {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  $('export-identity').onclick = () => {
+    downloadJson(`tapereceipt-identity-${me.account.slice(4, 12)}.json`, {
+      app: 'TapeReceipt', node, account: me.account,
+      privateKey: saved.privateKey, secretKey: saved.secretKey,
+      exportedAt: new Date().toISOString(),
+    });
+    show('Identity exported — keep the JSON file safe; anyone with it can sign as you');
+  };
+  $('export-receipts').onclick = () => {
+    const list = [...receipts.values()].sort((a, b) => b.createdAt - a.createdAt);
+    downloadJson(`tapereceipt-receipts-${new Date().toISOString().slice(0, 10)}.json`, {
+      app: 'TapeReceipt', node, account: me.account,
+      exportedAt: new Date().toISOString(), count: list.length, receipts: list,
+    });
+    show(`Downloaded ${list.length} receipt${list.length === 1 ? '' : 's'} as JSON`);
+  };
+
   // --- Inbox rendering -------------------------------------------------
   const renderInbox = () => {
     const list = [...receipts.values()].sort((a, b) => b.createdAt - a.createdAt);

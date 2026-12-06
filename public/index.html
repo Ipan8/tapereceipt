@@ -20,13 +20,15 @@
 <header>
   <h1>TapeReceipt</h1>
   <p class="tagline">Every AI-agent promise, in writing, verifiable by a stranger.</p>
-  <p class="note">No backend. No wallet. No circuit. No API key. Your identity is generated in this browser and stored in localStorage — clear browser data and it is gone. Messages travel over TapeRelay (TapeOut ecosystem, X Layer) end-to-end encrypted; the relay only forwards ciphertext. Receipts are signed with your identity key and verified client-side — a tampered receipt fails verification, visibly.</p>
+  <p class="note">No backend. No wallet. No circuit. No API key. Your identity is generated in this browser and stored in localStorage — export it below to keep a backup; if you clear browser data without a backup, it is gone. Messages travel over TapeRelay (TapeOut ecosystem, X Layer) end-to-end encrypted; the relay only forwards ciphertext. Receipts are signed with your identity key and verified client-side — a tampered receipt fails verification, visibly.</p>
 </header>
 
 <section>
   <h2>Your identity</h2>
   <p>Node: <code id="node"></code></p>
   <p>My address (send it to the other party): <code id="me">Generating…</code> <button id="copy" type="button" disabled>Copy</button></p>
+  <p><button id="export-identity" type="button">Export my identity</button> <button id="export-receipts" type="button">Download my receipts</button></p>
+  <p class="muted">Export downloads a JSON backup file. Your identity file holds your signing key — keep it safe; anyone with it can sign as you. Receipts download as one JSON file you can re-verify in the box below.</p>
   <ul id="pending"></ul>
 </section>
 
