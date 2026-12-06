@@ -69,11 +69,16 @@ export async function firstRpc(method, params = []) {
 const hexToBigInt = (h) => (typeof h === 'string' ? BigInt(h) : 0n);
 const padAddress = (addr) => `0x000000000000000000000000${addr.slice(2).toLowerCase()}`;
 
-/** Read the onchain panel: chain id, block, BEM supply + agent balance. */
+/** Read the onchain panel: chain id, block, BEM supply + agent balance.
+ * BEM decimals are read from the token contract (decimals() = 0x313ce567)
+ * — never assumed: the panel used to divide by 1e18 and showed a wrong
+ * "0.0000 BEM" for an 8-decimal token. If the decimals call fails, the
+ * whole panel falls back to the honest "RPC unreachable" branch (no
+ * numbers are shown with a guessed divisor). */
 export async function readOnchainPanel() {
   const panel = {
     ok: false, rpc: null, chainId: null, blockNumber: null,
-    bemTotalSupply: null, bemAgentBalance: null, error: null,
+    bemTotalSupply: null, bemDecimals: null, bemAgentBalance: null, error: null,
   };
   try {
     const chain = await firstRpc('eth_chainId');
@@ -84,6 +89,9 @@ export async function readOnchainPanel() {
     }
     const block = await firstRpc('eth_blockNumber');
     panel.blockNumber = Number(hexToBigInt(block.result));
+    // decimals() = 0x313ce567 — read BEFORE using it to scale any amount.
+    const dec = await firstRpc('eth_call', [{ to: BEM_TOKEN, data: '0x313ce567' }, 'latest']);
+    panel.bemDecimals = Number(hexToBigInt(dec.result));
     // totalSupply() = 0x18160ddd
     const supply = await firstRpc('eth_call', [{ to: BEM_TOKEN, data: '0x18160ddd' }, 'latest']);
     panel.bemTotalSupply = hexToBigInt(supply.result);
@@ -107,7 +115,9 @@ export async function readRelayStatus(node = 'relay1.taperelay.com') {
   }
 }
 
-/** Format a raw token amount (18 decimals) for display. */
+/** Format a raw token amount for display. Decimals are passed in by the
+ * caller (read from the token contract) — never default-assumed: BEM has
+ * 8 decimals, and the old 18-decimal default displayed a wrong supply. */
 export function formatToken(raw, decimals = 18) {
   if (raw === null || raw === undefined) return '—';
   const s = raw.toString().padStart(decimals + 1, '0');

@@ -23,3 +23,12 @@ test('formatToken renders 18-decimal amounts', () => {
   assert.equal(formatToken(1234567890000000000000n), '1,234.5678');
   assert.equal(formatToken(null), '—');
 });
+
+test('formatToken renders 8-decimal amounts (BEM regression)', () => {
+  // BEM totalSupply 1,509,902,672,700 raw with decimals=8 = 15,099.0267…
+  // The panel used to divide by 1e18 and show "0.0000 BEM" — never again.
+  assert.equal(formatToken(1509902672700n, 8), '15,099.0267');
+  assert.equal(formatToken(0n, 8), '0');
+  assert.equal(formatToken(100000000n, 8), '1');
+  assert.equal(formatToken(null, 8), '—');
+});

@@ -104,7 +104,17 @@ async function main() {
     // Wire reply buttons per card.
     for (const el of document.querySelectorAll('#inbox .card-actions')) {
       const r = receipts.get(el.dataset.id);
-      if (!r || terminalThreads.has(r.thread)) continue;
+      if (!r) continue;
+      // Copy JSON: every card (including terminal threads) gets one, so a
+      // recipient can always take a receipt's JSON to the public Verify box.
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.textContent = 'Copy JSON';
+      copyBtn.onclick = () => navigator.clipboard.writeText(JSON.stringify(r, null, 2)).then(
+        () => show(`Receipt ${r.id} JSON copied — paste it into Verify below`),
+        () => show('Copy failed — clipboard blocked in this browser', true));
+      el.append(copyBtn);
+      if (terminalThreads.has(r.thread)) continue;
       const next = NEXT_TYPE[r.type];
       // The party who acts next: accept/confirm come from the recipient,
       // deliver comes from the seller (the accept's sender). The old rule
@@ -301,9 +311,10 @@ async function main() {
         <p>BEM token: <code>${BEM_TOKEN}</code><br>Agent wallet: <code>${AGENT_WALLET}</code><br>Chain ID: 196 (X Layer)</p>`;
     } else {
       $('onchain').innerHTML = `<p>RPC: <code>${esc(panel.rpc)}</code> · Chain ID: ${panel.chainId} · Block: ${panel.blockNumber.toLocaleString()}</p>
-        <p>BEM total supply: <b>${formatToken(panel.bemTotalSupply)} BEM</b><br>
-        Agent wallet BEM balance: <b>${formatToken(panel.bemAgentBalance)} BEM</b><br>
-        BEM token: <code>${BEM_TOKEN}</code></p>`;
+        <p>BEM total supply: <b>${formatToken(panel.bemTotalSupply, panel.bemDecimals)} BEM</b><br>
+        Agent wallet BEM balance: <b>${formatToken(panel.bemAgentBalance, panel.bemDecimals)} BEM</b><br>
+        Agent wallet: <code>${AGENT_WALLET}</code><br>
+        BEM token: <code>${BEM_TOKEN}</code> (decimals: ${panel.bemDecimals})</p>`;
     }
     $('onchain').innerHTML += relay.ok
       ? `<p>Relay relay1: reachable</p>`
